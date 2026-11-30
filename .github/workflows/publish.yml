@@ -15,23 +15,23 @@ jobs:
       packages: write
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: setup-toolchain
         if: ${{ !startsWith(github.event.release.tag_name, '1.') }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: 11
           distribution: temurin
           cache: maven
       - name: setup-toolchain-v1
         if: ${{ startsWith(github.event.release.tag_name, '1.') }}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: 8
           distribution: temurin
           cache: maven
       - name: setup-gpg
-        uses: crazy-max/ghaction-import-gpg@v6
+        uses: crazy-max/ghaction-import-gpg@v7
         with:
           gpg_private_key: ${{secrets.MAVEN_GPG_PRIVATE_KEY}}
           passphrase: ${{secrets.MAVEN_GPG_PASSPHRASE}}
@@ -43,7 +43,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{secrets.MAVEN_GPG_PASSPHRASE}}
         run: mvn deploy -P release --batch-mode --settings .settings.xml -Dmaven.test.skip=true -Djacoco.skip=true -DperformRelease=false --update-snapshots -B -V
       - name: artifacts
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             target/ulidj-*.pom

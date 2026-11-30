@@ -22,26 +22,31 @@ jobs:
             target: 11
             targetStr: '11'
           # Latest LTS
-          - name: temurin-jdk21-target-jdk11
-            version: 21
+          - name: temurin-jdk25-target-jdk11
+            version: 25
             distribution: temurin
             target: 11
             targetStr: '11'
-          - name: temurin-jdk21-target-jdk17
-            version: 21
+          - name: temurin-jdk25-target-jdk17
+            version: 25
             distribution: temurin
             target: 17
             targetStr: '17'
-          - name: temurin-jdk21-target-jdk21
-            version: 21
+          - name: temurin-jdk25-target-jdk21
+            version: 25
             distribution: temurin
             target: 21
             targetStr: '21'
+          - name: temurin-jdk25-target-jdk25
+            version: 25
+            distribution: temurin
+            target: 25
+            targetStr: '25'
     steps:
       - name: checkout-${{matrix.name}}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: setup-toolchain-${{matrix.name}}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: ${{matrix.version}}
           distribution: ${{matrix.distribution}}

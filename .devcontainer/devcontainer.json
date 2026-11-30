@@ -4,7 +4,7 @@
     "features": {
         "ghcr.io/devcontainers/features/java:1": {
             "jdkDistro": "tem",
-            "version": "11.0.26",
+            "version": "11.0.33",
             "mavenVersion": "3.9.9",
             "installMaven": true
         }
@@ -15,6 +15,14 @@
                 "github.vscode-github-actions"
             ],
             "settings": {
+                "java.jdt.ls.java.home": "/usr/local/sdkman/candidates/java/11.0.33.1+1-tem",
+                "java.configuration.runtimes": [
+                    {
+                        "name": "JavaSE-11",
+                        "path": "/usr/local/sdkman/candidates/java/11.0.33.1+1-tem"
+                    }
+                ],
+                "java.server.launchMode": "Standard",
                 "telemetry.telemetryLevel": "off",
                 "redhat.telemetry.enabled": false
             }
