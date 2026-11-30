@@ -728,12 +728,12 @@ public final class ULID implements Serializable, Comparable&lt;ULID&gt; {
     // Maximum encodable timestamp is 50-bit, but ULID limits to 48-bit.
     // {@link ULID.MAX_TIME}
 <span class="fc" id="L730">    char char0 = ulid.charAt(0);</span>
-<span class="fc bfc" id="L731" title="All 6 branches covered.">    if (char0 &gt; V.length || V[char0] == (byte) 0xff || V[char0] &gt; 0x07)</span>
+<span class="fc bfc" id="L731" title="All 6 branches covered.">    if (char0 &gt;= V.length || V[char0] == (byte) 0xff || V[char0] &gt; 0x07)</span>
 <span class="fc" id="L732">      return false;</span>
 <span class="fc bfc" id="L733" title="All 2 branches covered.">    for (int i = 1; i &lt; ULID_LENGTH; i++) {</span>
       // We only care for chars between 0x00 and 0xff.
 <span class="fc" id="L735">      char c = ulid.charAt(i);</span>
-<span class="fc bfc" id="L736" title="All 4 branches covered.">      if (c &gt; V.length || V[c] == (byte) 0xff) {</span>
+<span class="fc bfc" id="L736" title="All 4 branches covered.">      if (c &gt;= V.length || V[c] == (byte) 0xff) {</span>
 <span class="fc" id="L737">        return false;</span>
       }
     }
