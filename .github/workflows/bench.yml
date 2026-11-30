@@ -53,7 +53,7 @@ jobs:
           cache: maven
       - name: bench-${{matrix.name}}
         if: ${{matrix.version >= matrix.target}}
-        run: mvn clean jmh:benchmark -Djmh.rf=json -Djmh.rff=./bench-${{matrix.name}}.json -Dmaven.compiler.source=${{matrix.targetStr}} -Dmaven.compiler.target=${{matrix.targetStr}} -Djacoco.skip=true -B -V
+        run: mvn clean jmh:benchmark -Djmh.rf=json -Djmh.rff=./bench-${{matrix.name}}.json -Dmaven.compiler.release=${{matrix.targetStr}} -Djacoco.skip=true -B -V
       - name: bench-step-summary-${{matrix.name}}
         if: ${{matrix.version >= matrix.target}}
         run: |
