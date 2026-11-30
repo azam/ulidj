@@ -35,31 +35,28 @@ jobs:
           - name: temurin-jdk21
             version: 21
             distribution: temurin
+          - name: temurin-jdk25
+            version: 25
+            distribution: temurin
           # Latest versions since last LTS
-          - name: temurin-jdk22
-            version: 22
-            distribution: temurin
-          - name: temurin-jdk23
-            version: 23
-            distribution: temurin
-          - name: temurin-jdk24
-            version: 24
+          - name: temurin-jdk26
+            version: 26
             distribution: temurin
           # Latest LTS version for major JDKs
-          - name: oracle-jdk21
-            version: 21
+          - name: oracle-jdk25
+            version: 25
             distribution: oracle
-          - name: corretto-jdk21
-            version: 21
+          - name: corretto-jdk25
+            version: 25
             distribution: corretto
-          - name: zulu-jdk21
-            version: 21
+          - name: zulu-jdk25
+            version: 25
             distribution: zulu
     steps:
       - name: checkout-${{matrix.name}}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: setup-toolchain-${{matrix.name}}
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           java-version: ${{matrix.version}}
           distribution: ${{matrix.distribution}}
